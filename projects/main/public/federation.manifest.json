@@ -1,0 +1,4 @@
+{
+  "fussballverein-management": "http://localhost:4211/remoteEntry.json",
+  "schul-management": "http://localhost:4212/remoteEntry.json"
+}

@@ -14,6 +14,38 @@
       "prefix": "app",
       "architect": {
         "build": {
+          "builder": "@angular-architects/native-federation:build",
+          "options": {
+            "cacheExternalArtifacts": true,
+            "tsConfig": "projects/main/tsconfig.federation.json"
+          },
+          "configurations": {
+            "production": {
+              "target": "main:esbuild:production"
+            },
+            "development": {
+              "target": "main:esbuild:development",
+              "dev": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular-architects/native-federation:build",
+          "options": {
+            "target": "main:serve-original:development",
+            "tsConfig": "projects/main/tsconfig.federation.json",
+            "rebuildDelay": 500,
+            "cacheExternalArtifacts": true,
+            "dev": true,
+            "devServer": true,
+            "port": 0
+          }
+        },
+        "test": {
+          "builder": "@angular/build:unit-test"
+        },
+        "esbuild": {
           "builder": "@angular/build:application",
           "options": {
             "browser": "projects/main/src/main.ts",
@@ -24,7 +56,8 @@
                 "input": "projects/main/public"
               }
             ],
-            "styles": ["projects/main/src/styles.css"]
+            "styles": ["projects/main/src/styles.css"],
+            "polyfills": ["es-module-shims"]
           },
           "configurations": {
             "production": {
@@ -50,20 +83,20 @@
           },
           "defaultConfiguration": "production"
         },
-        "serve": {
+        "serve-original": {
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "main:build:production"
+              "buildTarget": "main:esbuild:production"
             },
             "development": {
-              "buildTarget": "main:build:development"
+              "buildTarget": "main:esbuild:development"
             }
           },
-          "defaultConfiguration": "development"
-        },
-        "test": {
-          "builder": "@angular/build:unit-test"
+          "defaultConfiguration": "development",
+          "options": {
+            "port": 4200
+          }
         }
       }
     },
@@ -75,6 +108,38 @@
       "prefix": "app",
       "architect": {
         "build": {
+          "builder": "@angular-architects/native-federation:build",
+          "options": {
+            "cacheExternalArtifacts": true,
+            "tsConfig": "projects/fussballverein-management/tsconfig.federation.json"
+          },
+          "configurations": {
+            "production": {
+              "target": "fussballverein-management:esbuild:production"
+            },
+            "development": {
+              "target": "fussballverein-management:esbuild:development",
+              "dev": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular-architects/native-federation:build",
+          "options": {
+            "target": "fussballverein-management:serve-original:development",
+            "tsConfig": "projects/fussballverein-management/tsconfig.federation.json",
+            "rebuildDelay": 500,
+            "cacheExternalArtifacts": true,
+            "dev": true,
+            "devServer": true,
+            "port": 0
+          }
+        },
+        "test": {
+          "builder": "@angular/build:unit-test"
+        },
+        "esbuild": {
           "builder": "@angular/build:application",
           "options": {
             "browser": "projects/fussballverein-management/src/main.ts",
@@ -85,7 +150,8 @@
                 "input": "projects/fussballverein-management/public"
               }
             ],
-            "styles": ["projects/fussballverein-management/src/styles.css"]
+            "styles": ["projects/fussballverein-management/src/styles.css"],
+            "polyfills": ["es-module-shims"]
           },
           "configurations": {
             "production": {
@@ -111,20 +177,20 @@
           },
           "defaultConfiguration": "production"
         },
-        "serve": {
+        "serve-original": {
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "fussballverein-management:build:production"
+              "buildTarget": "fussballverein-management:esbuild:production"
             },
             "development": {
-              "buildTarget": "fussballverein-management:build:development"
+              "buildTarget": "fussballverein-management:esbuild:development"
             }
           },
-          "defaultConfiguration": "development"
-        },
-        "test": {
-          "builder": "@angular/build:unit-test"
+          "defaultConfiguration": "development",
+          "options": {
+            "port": 4211
+          }
         }
       }
     },
@@ -136,6 +202,38 @@
       "prefix": "app",
       "architect": {
         "build": {
+          "builder": "@angular-architects/native-federation:build",
+          "options": {
+            "cacheExternalArtifacts": true,
+            "tsConfig": "projects/schul-management/tsconfig.federation.json"
+          },
+          "configurations": {
+            "production": {
+              "target": "schul-management:esbuild:production"
+            },
+            "development": {
+              "target": "schul-management:esbuild:development",
+              "dev": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular-architects/native-federation:build",
+          "options": {
+            "target": "schul-management:serve-original:development",
+            "tsConfig": "projects/schul-management/tsconfig.federation.json",
+            "rebuildDelay": 500,
+            "cacheExternalArtifacts": true,
+            "dev": true,
+            "devServer": true,
+            "port": 0
+          }
+        },
+        "test": {
+          "builder": "@angular/build:unit-test"
+        },
+        "esbuild": {
           "builder": "@angular/build:application",
           "options": {
             "browser": "projects/schul-management/src/main.ts",
@@ -146,7 +244,8 @@
                 "input": "projects/schul-management/public"
               }
             ],
-            "styles": ["projects/schul-management/src/styles.css"]
+            "styles": ["projects/schul-management/src/styles.css"],
+            "polyfills": ["es-module-shims"]
           },
           "configurations": {
             "production": {
@@ -172,20 +271,20 @@
           },
           "defaultConfiguration": "production"
         },
-        "serve": {
+        "serve-original": {
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "schul-management:build:production"
+              "buildTarget": "schul-management:esbuild:production"
             },
             "development": {
-              "buildTarget": "schul-management:build:development"
+              "buildTarget": "schul-management:esbuild:development"
             }
           },
-          "defaultConfiguration": "development"
-        },
-        "test": {
-          "builder": "@angular/build:unit-test"
+          "defaultConfiguration": "development",
+          "options": {
+            "port": 4212
+          }
         }
       }
     }
