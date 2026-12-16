@@ -19,5 +19,25 @@
     "strictInjectionParameters": true,
     "strictInputAccessModifiers": true
   },
-  "files": []
+  "files": [],
+  "references": [
+    {
+      "path": "./projects/main/tsconfig.app.json"
+    },
+    {
+      "path": "./projects/main/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/fussballverein-management/tsconfig.app.json"
+    },
+    {
+      "path": "./projects/fussballverein-management/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/schul-management/tsconfig.app.json"
+    },
+    {
+      "path": "./projects/schul-management/tsconfig.spec.json"
+    }
+  ]
 }
