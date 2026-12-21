@@ -35,8 +35,8 @@ export function bootstrap(nf: NativeFederationResult, remoteRoutes: any[]) {
       children: [
         {
           path: '',
-          component: DashboardComponent,
           pathMatch: 'full',
+          redirectTo: federatedRoutes[0]?.path ?? ''
         },
         ...federatedRoutes,
       ],

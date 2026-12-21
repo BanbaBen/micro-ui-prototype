@@ -3,12 +3,17 @@ import { RemoteRoutesModule } from 'micro-ui-contracts';
 
 async function start() {
   // Manifest mit den zu ladenden Micro-UIs wird ausgelesen
-  const response = await fetch('./federation.manifest.json');
+  const shellBaseUrl = new URL('./', document.baseURI);
+
+  const response = await fetch(new URL('federation.manifest.json', shellBaseUrl));
+
   const manifest = await response.json();
 
   // Native Federation wird für die Remotes initialisiert
   const nf = await initFederation(manifest, {
-    hostRemoteEntry: { url: './remoteEntry.json' },
+    hostRemoteEntry: {
+      url: new URL('remoteEntry.json', shellBaseUrl).href,
+    },
   });
 
   // Exposed Routes der Remote Konfigurationen laden und mappen
