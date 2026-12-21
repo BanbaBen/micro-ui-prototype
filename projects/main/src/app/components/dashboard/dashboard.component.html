@@ -1,0 +1,30 @@
+<div class="dashboard">
+  <aside class="sidebar">
+    <div class="brand">
+      <span>Micro UI</span>
+    </div>
+
+    <div class="nav-section">
+      <nav>
+        @for (item of navigation; track item.remoteName + item.path) {
+          <a [routerLink]="['/dashboard', item.path]" routerLinkActive="active" class="nav-link">
+            <span class="nav-icon">▤</span>
+            {{ item.label }}
+          </a>
+        }
+      </nav>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div>
+        <span class="breadcrumb">Workspace / Dashboard</span>
+      </div>
+    </header>
+
+    <section class="page-content">
+      <router-outlet />
+    </section>
+  </main>
+</div>

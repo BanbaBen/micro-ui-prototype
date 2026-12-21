@@ -7,7 +7,23 @@ export default withNativeFederation({
   name: 'schul-management',
 
   exposes: {
-    './Component': './projects/schul-management/src/app/app.ts',
+    './routes':
+    './projects/schul-management/src/app/remote.routes.ts',
+
+    './Schule':
+    './projects/schul-management/src/app/components/schule/schule.component.ts',
+
+    './Lehrer':
+    './projects/schul-management/src/app/components/lehrer/lehrer.component.ts',
+
+    './Schueler':
+    './projects/schul-management/src/app/components/schueler/schueler.component.ts',
+
+    './Klassen':
+    './projects/schul-management/src/app/components/klassen/klassen.component.ts',
+
+    './Stundenplan':
+    './projects/schul-management/src/app/components/stundenplan/stundenplan.component.ts'
   },
 
   //shareScope: autoShareScope({level: 'minor'}),

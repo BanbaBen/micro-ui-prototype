@@ -6,6 +6,9 @@
     "noImplicitOverride": true,
     "noPropertyAccessFromIndexSignature": true,
     "noImplicitReturns": true,
+    "paths": {
+      "micro-ui-contracts": ["./dist/micro-ui-contracts"]
+    },
     "noFallthroughCasesInSwitch": true,
     "skipLibCheck": true,
     "isolatedModules": true,
@@ -38,6 +41,12 @@
     },
     {
       "path": "./projects/schul-management/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/micro-ui-contracts/tsconfig.lib.json"
+    },
+    {
+      "path": "./projects/micro-ui-contracts/tsconfig.spec.json"
     }
   ]
 }

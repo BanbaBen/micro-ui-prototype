@@ -287,6 +287,34 @@
           }
         }
       }
+    },
+    "micro-ui-contracts": {
+      "projectType": "library",
+      "root": "projects/micro-ui-contracts",
+      "sourceRoot": "projects/micro-ui-contracts",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:library",
+          "options": {
+            "tsConfig": "projects/micro-ui-contracts/tsconfig.lib.json"
+          },
+          "configurations": {
+            "production": {},
+            "development": {
+              "compilationMode": "full",
+              "declarationMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "projects/micro-ui-contracts/tsconfig.spec.json"
+          }
+        }
+      }
     }
   }
 }
