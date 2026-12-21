@@ -21,7 +21,7 @@
     "@angular/forms": "^22.3.0",
     "@angular/platform-browser": "^22.3.0",
     "@angular/router": "^22.3.0",
-    "@ben.witpraechtiger/micro-ui-shell": "^1.0.0",
+    "@ben.witpraechtiger/micro-ui-shell": "^1.0.3",
     "es-module-shims": "^2.8.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
