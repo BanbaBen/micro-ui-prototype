@@ -5,5 +5,4 @@ export type LoadedRemoteRoute = RemoteRouteDefinition & {
   remoteName: string;
 };
 
-export const REMOTE_NAVIGATION =
-  new InjectionToken<LoadedRemoteRoute[]>('REMOTE_NAVIGATION');
+export const REMOTE_NAVIGATION = new InjectionToken<LoadedRemoteRoute[]>('REMOTE_NAVIGATION');
