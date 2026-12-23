@@ -12,7 +12,6 @@ export class AuthService {
   login(username: string, password: string): Observable<boolean> {
     return this.http.get<IUserResponse>('/mock-users.json').pipe(
       map((response) => {
-        debugger;
         const user = response.users.find((u) => u.username === username && u.password === password);
 
         if (user) {
